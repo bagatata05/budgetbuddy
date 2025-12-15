@@ -173,7 +173,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ## 👥 Contributors
 
-- Your Name (@bagatata05)
+- Naphier (@bagatata05)
 
 ## 💬 Support
 
