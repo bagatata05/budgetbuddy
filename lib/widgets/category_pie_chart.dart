@@ -28,8 +28,8 @@ class CategoryPieChart extends StatelessWidget {
           child: Text(
             'No spending data yet',
             style: TextStyle(
-              color: AppColors.navy,
-              fontSize: 16,
+              color: AppColors.textMuted,
+              fontSize: 15,
             ),
           ),
         ),
@@ -62,22 +62,22 @@ class CategoryPieChart extends StatelessWidget {
                   height: height * 0.7,
                   child: PieChart(
                     PieChartData(
-                      sectionsSpace: 2,
-                      centerSpaceRadius: 50,
+                      sectionsSpace: 3,
+                      centerSpaceRadius: 46,
                       sections: chartData.map((data) {
                         final color = data.category.color;
                         
                         return PieChartSectionData(
                           color: color,
                           value: data.amount,
-                          title: '${data.percent.toStringAsFixed(1)}%',
-                          radius: 45,
+                          title: '${data.percent.toStringAsFixed(0)}%',
+                          radius: 42,
                           titleStyle: const TextStyle(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            color: AppColors.white,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w900,
+                            color: Colors.black,
                           ),
-                          titlePositionPercentageOffset: 0.6,
+                          titlePositionPercentageOffset: 0.55,
                         );
                       }).toList(),
                     ),
@@ -100,22 +100,22 @@ class CategoryPieChart extends StatelessWidget {
                 flex: 3,
                 child: PieChart(
                   PieChartData(
-                    sectionsSpace: 2,
-                    centerSpaceRadius: 60,
+                    sectionsSpace: 3,
+                    centerSpaceRadius: 54,
                     sections: chartData.map((data) {
                       final color = data.category.color;
                       
                       return PieChartSectionData(
                         color: color,
                         value: data.amount,
-                        title: '${data.percent.toStringAsFixed(1)}%',
-                        radius: 50,
+                        title: '${data.percent.toStringAsFixed(0)}%',
+                        radius: 48,
                         titleStyle: const TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                          color: AppColors.white,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.black,
                         ),
-                        titlePositionPercentageOffset: 0.6,
+                        titlePositionPercentageOffset: 0.55,
                       );
                     }).toList(),
                   ),
@@ -144,8 +144,8 @@ class CategoryPieChart extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                width: 12,
-                height: 12,
+                width: 10,
+                height: 10,
                 decoration: BoxDecoration(
                   color: data.category.color,
                   shape: BoxShape.circle,
@@ -159,17 +159,17 @@ class CategoryPieChart extends StatelessWidget {
                     Text(
                       data.category.label,
                       style: const TextStyle(
-                        fontSize: 12,
+                        fontSize: 13,
                         fontWeight: FontWeight.w600,
-                        color: AppColors.navy,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     Text(
                       '\$${data.amount.toStringAsFixed(0)}',
-                      style: const TextStyle(
-                        fontSize: 10,
-                        color: AppColors.teal,
-                        fontWeight: FontWeight.w500,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: data.category.color,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -184,8 +184,8 @@ class CategoryPieChart extends StatelessWidget {
 
   Widget _buildCompactLegend(List<_ChartData> chartData) {
     return Wrap(
-      spacing: 8,
-      runSpacing: 4,
+      spacing: 10,
+      runSpacing: 6,
       children: chartData.map((data) {
         return Row(
           mainAxisSize: MainAxisSize.min,
@@ -202,9 +202,9 @@ class CategoryPieChart extends StatelessWidget {
             Text(
               data.category.label,
               style: const TextStyle(
-                fontSize: 10,
-                fontWeight: FontWeight.w500,
-                color: AppColors.navy,
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textSecondary,
               ),
             ),
           ],
@@ -225,3 +225,4 @@ class _ChartData {
   final double amount;
   final double percent;
 }
+

@@ -19,35 +19,44 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Text(
               title,
-              style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w700,
-                    color: AppColors.navy,
-                  ),
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                color: AppColors.textPrimary,
+                fontSize: 18,
+                letterSpacing: -0.3,
+              ),
             ),
-            if (subtitle != null)
+            if (subtitle != null) ...[
+              const SizedBox(height: 2),
               Text(
                 subtitle!,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.navy.withValues(alpha: 0.6),
-                    ),
+                style: const TextStyle(
+                  color: AppColors.textMuted,
+                  fontSize: 12,
+                  fontWeight: FontWeight.w500,
+                ),
               ),
+            ],
           ],
         ),
-        const Spacer(),
         if (actionLabel != null && onActionTap != null)
-          TextButton(
-            onPressed: onActionTap,
+          GestureDetector(
+            onTap: onActionTap,
             child: Text(
               actionLabel!,
               style: const TextStyle(
-                color: AppColors.teal,
-                fontWeight: FontWeight.w600,
+                color: AppColors.neonLime,
+                fontWeight: FontWeight.w700,
+                fontSize: 14,
               ),
             ),
           ),
@@ -55,4 +64,5 @@ class SectionHeader extends StatelessWidget {
     );
   }
 }
+
 

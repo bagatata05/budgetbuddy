@@ -31,10 +31,12 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
     final topCategory = _topCategory(filteredExpenses);
 
     return Scaffold(
+      backgroundColor: AppColors.darkBackground,
       appBar: AppBar(
-        title: const Text('Expenses'),
+        title: const Text('All Expenses'),
       ),
       body: CustomScrollView(
+        physics: const BouncingScrollPhysics(),
         slivers: [
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
@@ -52,23 +54,28 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        'Filters & view',
-                        style: Theme.of(context).textTheme.titleMedium,
+                      const Text(
+                        'Filter by Category',
+                        style: TextStyle(
+                          color: AppColors.textPrimary,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
                       ),
                       const SizedBox(height: 12),
                       Wrap(
-                        spacing: 12,
-                        runSpacing: 12,
+                        spacing: 10,
+                        runSpacing: 10,
                         children: [
                           ChoiceChip(
                             label: const Text('All'),
                             selected: _categoryFilter == null,
-                            selectedColor: AppColors.teal,
+                            selectedColor: AppColors.neonLime,
                             labelStyle: TextStyle(
                               color: _categoryFilter == null
-                                  ? AppColors.white
-                                  : AppColors.navy,
+                                  ? Colors.black
+                                  : AppColors.textPrimary,
+                              fontWeight: FontWeight.w700,
                             ),
                             onSelected: (_) {
                               setState(() => _categoryFilter = null);
@@ -78,11 +85,12 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
                             (category) => ChoiceChip(
                               label: Text(category.label),
                               selected: _categoryFilter == category,
-                              selectedColor: AppColors.teal,
+                              selectedColor: AppColors.neonLime,
                               labelStyle: TextStyle(
                                 color: _categoryFilter == category
-                                    ? AppColors.white
-                                    : AppColors.navy,
+                                    ? Colors.black
+                                    : AppColors.textPrimary,
+                                fontWeight: FontWeight.w700,
                               ),
                               onSelected: (selected) {
                                 setState(() {
@@ -101,12 +109,12 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
                               segments: const [
                                 ButtonSegment(
                                   value: _SortMode.newest,
-                                  icon: Icon(Icons.schedule_rounded),
+                                  icon: Icon(Icons.schedule_rounded, size: 18),
                                   label: Text('Newest'),
                                 ),
                                 ButtonSegment(
                                   value: _SortMode.amount,
-                                  icon: Icon(Icons.attach_money_rounded),
+                                  icon: Icon(Icons.attach_money_rounded, size: 18),
                                   label: Text('Amount'),
                                 ),
                               ],
@@ -122,21 +130,20 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
                                   final active =
                                       states.contains(WidgetState.selected);
                                   return active
-                                      ? AppColors.teal
-                                      : AppColors.skyBlue.withValues(alpha: 0.5);
+                                      ? AppColors.neonLime
+                                      : AppColors.darkCard;
                                 }),
                                 foregroundColor:
                                     WidgetStateProperty.resolveWith((states) {
                                   final active =
                                       states.contains(WidgetState.selected);
                                   return active
-                                      ? AppColors.white
-                                      : AppColors.navy;
+                                      ? Colors.black
+                                      : AppColors.textPrimary;
                                 }),
                               ),
                             ),
                           ),
-                          const SizedBox(width: 12),
                         ],
                       ),
                     ],
@@ -150,12 +157,13 @@ class _ExpensesListScreenState extends State<ExpensesListScreen> {
             SliverFillRemaining(
               hasScrollBody: false,
               child: const Padding(
-                padding: EdgeInsets.only(bottom: 20),
+                padding: EdgeInsets.only(bottom: 100),
                 child: _EmptyState(),
               ),
             )
-          else SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+          else
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 100),
               sliver: _ExpensesListSliver(expenses: filteredExpenses),
             ),
         ],
@@ -239,14 +247,12 @@ class _DismissibleExpense extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
         decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [AppColors.teal, AppColors.navy],
-          ),
-          borderRadius: BorderRadius.circular(24),
+          color: Colors.redAccent,
+          borderRadius: BorderRadius.circular(22),
         ),
         child: const Icon(
           Icons.delete_outline,
-          color: AppColors.white,
+          color: Colors.white,
         ),
       ),
       onDismissed: (_) async {
@@ -282,8 +288,15 @@ class _SummaryHero extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        gradient: AppGradients.hero,
-        borderRadius: BorderRadius.circular(32),
+        gradient: AppGradients.liquidCard,
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: const Color(0xFF92F0EC).withValues(alpha: 0.3),
+            blurRadius: 24,
+            offset: const Offset(0, 10),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -293,58 +306,68 @@ class _SummaryHero extends StatelessWidget {
               children: [
                 Text(
                   'Spending snapshot',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.9),
-                      ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  total.asCurrency(),
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: TextStyle(
+                    color: Colors.black.withValues(alpha: 0.7),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14,
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '$count transactions • Avg ${average.asCurrency()}',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.white.withValues(alpha: 0.8),
-                      ),
+                  total.asCurrency(),
+                  style: const TextStyle(
+                    color: Colors.black,
+                    fontSize: 32,
+                    fontWeight: FontWeight.w900,
+                    letterSpacing: -1,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '$count items • Avg ${average.asCurrency()}',
+                  style: TextStyle(
+                    color: Colors.black.withValues(alpha: 0.7),
+                    fontWeight: FontWeight.w600,
+                    fontSize: 13,
+                  ),
                 ),
               ],
             ),
           ),
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: AppColors.white.withValues(alpha: 0.2),
+              color: Colors.black.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.3)),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
+                Text(
                   'Top category',
                   style: TextStyle(
-                    color: AppColors.white,
+                    color: Colors.black.withValues(alpha: 0.7),
                     fontWeight: FontWeight.w600,
+                    fontSize: 12,
                   ),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
                 Text(
                   topCategory?.label ?? 'N/A',
                   style: const TextStyle(
-                    color: AppColors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
+                    color: Colors.black,
+                    fontSize: 15,
+                    fontWeight: FontWeight.w800,
                   ),
                 ),
                 Text(
                   topCategory == null ? '--' : topAmount.asCurrency(),
                   style: TextStyle(
-                    color: AppColors.white.withValues(alpha: 0.8),
+                    color: Colors.black.withValues(alpha: 0.7),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ],
@@ -365,32 +388,33 @@ class _EmptyState extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Container(
-          width: 120,
-          height: 120,
+          width: 100,
+          height: 100,
           decoration: BoxDecoration(
-            color: AppColors.skyBlue.withValues(alpha: 0.4),
+            color: AppColors.darkCard,
             shape: BoxShape.circle,
+            border: Border.all(color: AppColors.glassBorder),
           ),
           child: const Icon(
             Icons.inbox_rounded,
-            size: 48,
-            color: AppColors.navy,
+            size: 44,
+            color: AppColors.neonLime,
           ),
         ),
         const SizedBox(height: 16),
         const Text(
-          'No expenses here yet',
+          'No expenses found',
           style: TextStyle(
-            color: AppColors.navy,
+            color: AppColors.textPrimary,
             fontSize: 18,
-            fontWeight: FontWeight.w600,
+            fontWeight: FontWeight.w700,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 6),
         const Text(
-          'Add a new entry on the Add tab to see it here instantly.',
+          'Log a purchase using the + button.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: AppColors.navy),
+          style: TextStyle(color: AppColors.textMuted),
         ),
       ],
     );
@@ -398,4 +422,5 @@ class _EmptyState extends StatelessWidget {
 }
 
 enum _SortMode { newest, amount }
+
 

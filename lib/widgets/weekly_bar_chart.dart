@@ -19,7 +19,7 @@ class WeeklyBarChart extends StatelessWidget {
       return const Center(
         child: Text(
           'No spending tracked this week.',
-          style: TextStyle(color: AppColors.navy),
+          style: TextStyle(color: AppColors.textMuted),
         ),
       );
     }
@@ -36,7 +36,7 @@ class WeeklyBarChart extends StatelessWidget {
         gridData: FlGridData(
           drawVerticalLine: false,
           getDrawingHorizontalLine: (_) => FlLine(
-            color: AppColors.skyBlue.withValues(alpha: 0.4),
+            color: AppColors.glassBorder,
             strokeWidth: 1,
           ),
         ),
@@ -51,8 +51,9 @@ class WeeklyBarChart extends StatelessWidget {
               getTitlesWidget: (value, _) => Text(
                 value.toInt().toString(),
                 style: const TextStyle(
-                  color: AppColors.navy,
+                  color: AppColors.textMuted,
                   fontSize: 11,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
             ),
@@ -67,12 +68,13 @@ class WeeklyBarChart extends StatelessWidget {
                 }
                 final date = data[index].date;
                 return Padding(
-                  padding: const EdgeInsets.only(top: 4),
+                  padding: const EdgeInsets.only(top: 6),
                   child: Text(
                     DateFormat('E').format(date),
                     style: const TextStyle(
-                      color: AppColors.navy,
+                      color: AppColors.textSecondary,
                       fontSize: 11,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 );
@@ -90,14 +92,14 @@ class WeeklyBarChart extends StatelessWidget {
                 toY: value,
                 gradient: const LinearGradient(
                   colors: [
-                    AppColors.teal,
-                    AppColors.navy,
+                    AppColors.neonLime,
+                    AppColors.neonCyan,
                   ],
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                 ),
                 width: 18,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(12),
               ),
             ],
           );
@@ -107,4 +109,5 @@ class WeeklyBarChart extends StatelessWidget {
     );
   }
 }
+
 
